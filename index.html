@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكاة Diffie-Hellman التفاعلية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="title">محاكاة تبادل المفاتيح Diffie-Hellman</div>
+        
+        <div class="input-section">
+            <h3>إدخال المعاملات</h3>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label for="g">المولد g:</label>
+                    <input type="number" id="g" value="2" min="2">
+                </div>
+                <div class="input-group">
+                    <label for="p">العدد الأولي p:</label>
+                    <input type="number" id="p" value="23" min="3">
+                </div>
+                <div class="input-group">
+                    <label for="x">المفتاح الخاص لـ Alice (x):</label>
+                    <input type="number" id="x" value="6" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="y">المفتاح الخاص لـ Bob (y):</label>
+                    <input type="number" id="y" value="15" min="1">
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="validateAndStart()">بدء المحاكاة</button>
+                <button class="btn" onclick="autoPlay()" id="autoPlayBtn">▶️ تشغيل تلقائي</button>
+                <button class="btn" onclick="pauseAutoPlay()" id="pauseBtn" disabled>⏸️ إيقاف مؤقت</button>
+                <button class="btn" onclick="resetSimulation()">إعادة تشغيل</button>
+                <button class="btn" onclick="nextStep()" id="nextBtn" disabled>الخطوة التالية</button>
+            </div>
+        </div>
+
+        <div class="main-simulation">
+            <div class="step-display" id="stepDisplay">
+                أدخل المعاملات واضغط "بدء المحاكاة"
+            </div>
+
+            <div class="participants-container">
+                <!-- Alice - على اليمين -->
+                <div class="alice-section">
+                    <div class="participant-name">Alice</div>
+                    <div class="computer"></div>
+                    <div class="calc-box" id="aliceCalc">R₁ = gˣ mod p</div>
+                    <div class="exchange-value" id="aliceValue">R₁</div>
+                    <div class="final-key-box" id="aliceFinal">
+                        <div class="key-icon">🔑</div>
+                        <div>K₁ = (R₂)ˣ mod p</div>
+                        <div class="key-label">Alice-Eve Key</div>
+                    </div>
+                </div>
+
+                <!-- Eve - في المنتصف -->
+                <div class="eve-section">
+                    <div class="participant-name">Eve</div>
+                    <div class="computer"></div>
+                    <div class="eve-info">يمكنها رؤية: g, p, R₁, R₂, R₃</div>
+                    <div class="eve-info">لا تستطيع حساب: x, y, z</div>
+                    <div class="calc-box" id="eveCalc1">K₁ = (R₁)ᶻ mod p</div>
+                    <div class="calc-box" id="eveCalc2">K₂ = (R₃)ᶻ mod p</div>
+                    <div class="eve-keys">
+                        <div class="eve-key-box">
+                            <div class="key-icon">🔑</div>
+                            <div>Alice-Eve Key</div>
+                        </div>
+                        <div class="eve-key-box">
+                            <div class="key-icon">🔑</div>
+                            <div>Eve-Bob Key</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bob - على اليسار -->
+                <div class="bob-section">
+                    <div class="participant-name">Bob</div>
+                    <div class="computer"></div>
+                    <div class="calc-box" id="bobCalc">R₃ = gʸ mod p</div>
+                    <div class="exchange-value" id="bobValue">R₃</div>
+                    <div class="final-key-box" id="bobFinal">
+                        <div class="key-icon">🔑</div>
+                        <div>K₂ = (R₂)ʸ mod p</div>
+                        <div class="key-label">Eve-Bob Key</div>
+                    </div>
+                </div>
+
+                <!-- مسارات متعرجة مطابقة للصورة -->
+                <svg class="arrow-container" width="100%" height="100%">
+                    <!-- من Alice إلى Eve -->
+                    <path id="arrow1" class="arrow-path" d="M 250 200 Q 300 150 350 180 Q 400 210 450 200"/>
+                    <polygon class="arrow-head" id="arrowHead1" points="450,195 460,200 450,205"/>
+                    
+                    <!-- من Eve إلى Alice -->
+                    <path id="arrow2" class="arrow-path" d="M 450 230 Q 400 280 350 250 Q 300 220 250 230"/>
+                    <polygon class="arrow-head" id="arrowHead2" points="250,225 240,230 250,235"/>
+                    
+                    <!-- من Eve إلى Bob -->
+                    <path id="arrow3" class="arrow-path" d="M 450 200 Q 500 150 550 180 Q 600 210 650 200"/>
+                    <polygon class="arrow-head" id="arrowHead3" points="650,195 660,200 650,205"/>
+                    
+                    <!-- من Bob إلى Eve -->
+                    <path id="arrow4" class="arrow-path" d="M 650 230 Q 600 280 550 250 Q 500 220 450 230"/>
+                    <polygon class="arrow-head" id="arrowHead4" points="450,225 440,230 450,235"/>
+                </svg>
+
+                <!-- القيم المتحركة -->
+                <div class="moving-value" id="movingR1">R₁</div>
+                <div class="moving-value" id="movingR2">R₂</div>
+                <div class="moving-value" id="movingR3">R₃</div>
+            </div>
+
+            <div class="shared-key-result" id="sharedKeyResult">
+                <div>النتيجة النهائية:</div>
+                <div id="finalResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

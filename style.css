@@ -1,0 +1,408 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+}
+
+.title {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.input-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.input-section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 18px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 14px;
+    text-align: center;
+}
+
+.input-group input {
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px;
+}
+
+.btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.main-simulation {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: visible;
+}
+
+.step-display {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1976d2;
+    box-shadow: 0 4px 8px rgba(25, 118, 210, 0.2);
+}
+
+.participants-container {
+    position: relative;
+    min-height: 600px;
+}
+
+/* Alice - على اليمين */
+.alice-section {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Bob - على اليسار */
+.bob-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Eve - في المنتصف */
+.eve-section {
+    position: absolute;
+    left: 50%;
+    top: 50px;
+    transform: translateX(-50%);
+    width: 350px;
+    background: rgba(255, 182, 193, 0.1);
+    border: 2px dashed #FF69B4;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.participant-name {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.computer {
+    width: 80px;
+    height: 60px;
+    background: linear-gradient(145deg, #e6e6e6, #ffffff);
+    border: 2px solid #333;
+    border-radius: 8px;
+    position: relative;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.computer::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    right: 10%;
+    bottom: 30%;
+    background: #333;
+    border-radius: 2px;
+}
+
+.computer::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+    right: 25%;
+    height: 10px;
+    background: linear-gradient(145deg, #ccc, #999);
+    border-radius: 0 0 6px 6px;
+}
+
+.calc-box {
+    background: #90EE90;
+    border: 2px solid #32CD32;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 180px;
+    box-shadow: 0 4px 8px rgba(50, 205, 50, 0.2);
+    transition: all 0.4s ease;
+}
+
+.calc-box.active {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(50, 205, 50, 0.4);
+    background: #98FB98;
+}
+
+.exchange-value {
+    background: #f8f9fa;
+    border: 2px solid #6c757d;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 100px;
+    transition: all 0.5s ease;
+}
+
+.final-key-box {
+    background: #FFD700;
+    border: 2px solid #FFA500;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 180px;
+    box-shadow: 0 4px 8px rgba(255, 165, 0, 0.2);
+}
+
+.final-key-box .key-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.final-key-box .key-label {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.eve-info {
+    font-size: 14px;
+    color: #8B008B;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.eve-keys {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.eve-key-box {
+    background: #FFD700;
+    border: 2px solid #FFA500;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 80px;
+    box-shadow: 0 4px 8px rgba(255, 165, 0, 0.2);
+}
+
+/* مسارات متعرجة مطابقة للصورة */
+.arrow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.arrow-path {
+    stroke: #4CAF50;
+    stroke-width: 3;
+    fill: none;
+    stroke-dasharray: 8, 4;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.arrow-path.active {
+    opacity: 1;
+    animation: dash 2s linear infinite;
+}
+
+.arrow-head {
+    fill: #4CAF50;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.arrow-head.active {
+    opacity: 1;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -24;
+    }
+}
+
+.moving-value {
+    position: absolute;
+    background: #FFE4B5;
+    border: 2px solid #FFA500;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(255, 165, 0, 0.3);
+    opacity: 0;
+    z-index: 20;
+    transition: all 1.5s ease;
+    pointer-events: none;
+}
+
+.moving-value.active {
+    opacity: 1;
+}
+
+.shared-key-result {
+    background: linear-gradient(145deg, #FFD700, #FFA500);
+    border: 3px solid #FF8C00;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #8B4513;
+    box-shadow: 0 6px 12px rgba(255, 140, 0, 0.3);
+    display: none;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 4px 8px rgba(50, 205, 50, 0.2); }
+    50% { box-shadow: 0 8px 16px rgba(50, 205, 50, 0.6); }
+    100% { box-shadow: 0 4px 8px rgba(50, 205, 50, 0.2); }
+}
+
+.glow {
+    animation: glow 2s infinite;
+}
+
+/* تحسين للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .participants-container {
+        position: static;
+        min-height: auto;
+    }
+    
+    .alice-section, .bob-section, .eve-section {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .input-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
